@@ -41,9 +41,9 @@ export function HeroSection({ settings, onOpenInquiry }: HeroSectionProps) {
     <>
       <section
         id="home"
-        className="relative min-h-[760px] md:min-h-[820px] overflow-hidden bg-[#151815] text-white"
+        className="relative h-[100svh] overflow-hidden bg-[#151815] text-white"
       >
-        <div className="absolute -inset-[5%] w-[110%] h-[110%]">
+        <div className="absolute inset-0 w-full h-full">
           <SafeImage
             src={settings.heroImageUrl}
             alt={`${settings.businessName} featured construction site`}
@@ -57,9 +57,9 @@ export function HeroSection({ settings, onOpenInquiry }: HeroSectionProps) {
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,11,10,0.94)_0%,rgba(9,11,10,0.72)_38%,rgba(9,11,10,0.08)_76%),linear-gradient(0deg,rgba(8,10,8,0.72),transparent_40%)]"
         />
 
-        <div className="relative z-10 w-[min(1240px,calc(100%-32px))] md:w-[min(1240px,calc(100%-48px))] mx-auto min-h-[760px] md:min-h-[820px] grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] items-end pt-[140px] md:pt-[170px] pb-[48px] md:pb-[70px] gap-10">
+        <div className="relative z-10 w-[min(1240px,calc(100%-32px))] md:w-[min(1240px,calc(100%-48px))] mx-auto h-full grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] items-end pt-[96px] md:pt-[116px] pb-[32px] md:pb-[48px] gap-8">
           <div className="max-w-[850px]">
-            <p className="flex items-center gap-2.5 mb-6 text-white/65 text-xs font-semibold tracking-[0.14em] uppercase">
+            <p className="flex items-center gap-2.5 mb-4 md:mb-5 text-white/65 text-xs font-semibold tracking-[0.14em] uppercase">
               <span
                 aria-hidden="true"
                 className="w-2 h-2 rounded-full bg-[#ff6c2f] shrink-0"
@@ -67,16 +67,16 @@ export function HeroSection({ settings, onOpenInquiry }: HeroSectionProps) {
               <span>{settings.ownerName}</span>
             </p>
 
-            <h1 className="bc-display max-w-[830px] mb-8 text-[clamp(56px,8.1vw,118px)] text-balance">
+            <h1 className="bc-display max-w-[830px] mb-5 md:mb-7 text-[clamp(44px,7.2vw,108px)] text-balance">
               {lead ? <>{lead} </> : null}
               <span className="text-[#d8ff43]">{accent}</span>
             </h1>
 
-            <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-10 max-w-[740px]">
+            <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-9 max-w-[740px]">
               <button
                 type="button"
                 onClick={onOpenInquiry}
-                className="group inline-flex min-h-[56px] items-center justify-center gap-[18px] px-6 rounded-full bg-[#d8ff43] hover:bg-[#c4ec2c] text-[#111310] text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="group inline-flex min-h-[52px] md:min-h-[56px] items-center justify-center gap-[18px] px-6 rounded-full bg-[#d8ff43] hover:bg-[#c4ec2c] text-[#111310] text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Plan your build</span>
                 <span className="grid w-[30px] h-[30px] place-items-center rounded-full bg-[#111310] text-white transition-transform duration-200 group-hover:-rotate-[35deg]">
@@ -84,12 +84,12 @@ export function HeroSection({ settings, onOpenInquiry }: HeroSectionProps) {
                 </span>
               </button>
 
-              <p className="max-w-[380px] text-[17px] leading-[1.6] text-white/70">
+              <p className="max-w-[380px] text-[15px] md:text-[17px] leading-[1.55] text-white/70">
                 {settings.heroSubheadline}
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-5 text-sm text-white/80">
+            <div className="mt-5 md:mt-6 flex flex-wrap items-center gap-5 text-sm text-white/80">
               <a
                 href={whatsappHref}
                 target="_blank"
@@ -113,8 +113,8 @@ export function HeroSection({ settings, onOpenInquiry }: HeroSectionProps) {
           </div>
 
           <div className="hidden lg:flex h-full items-end justify-end">
-            <div className="flex w-[170px] h-[170px] flex-col items-center justify-center rounded-full border border-white/35 backdrop-blur-md text-center">
-              <strong className="font-display text-[31px] font-bold tabular-nums">26</strong>
+            <div className="flex w-[160px] h-[160px] flex-col items-center justify-center rounded-full border border-white/35 backdrop-blur-md text-center">
+              <strong className="font-display text-[30px] font-bold tabular-nums">26</strong>
               <span className="max-w-[90px] text-[11px] leading-[1.4] uppercase text-white/65">
                 Years building forward
               </span>

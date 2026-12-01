@@ -36,6 +36,7 @@ import { FaqSection } from './FaqSection';
 import { CtaSection } from './CtaSection';
 import { SiteFooter } from './SiteFooter';
 import { InquiryModal } from './InquiryModal';
+import { SmoothScrollProvider } from './SmoothScrollProvider';
 
 export function ConstructionSiteClient() {
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
@@ -104,6 +105,7 @@ export function ConstructionSiteClient() {
 
   return (
     <div className="min-h-screen bg-[#f4f2ec] text-[#111310]">
+      <SmoothScrollProvider />
       <SiteHeader settings={settings} onOpenInquiry={() => openInquiry()} />
       <main>
         <HeroSection settings={settings} onOpenInquiry={() => openInquiry()} />
