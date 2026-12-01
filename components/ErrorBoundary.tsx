@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -61,12 +62,12 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
               >
                 Try Again
               </button>
-              <a
+              <Link
                 href="/"
                 className="px-4 py-2 text-sm font-medium border border-zinc-300 text-zinc-800 hover:bg-zinc-50 transition-colors"
               >
                 Return Home
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -43,7 +43,7 @@ export function GallerySection({ projects, settings, isLoading }: GallerySection
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.015em] text-zinc-950">
               Project Gallery
             </h2>
             <p className="mt-2 text-sm text-zinc-600 max-w-lg">

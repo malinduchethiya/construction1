@@ -5,8 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cf": "CF_PAGES=1 next build",
-    "deploy:cf": "CF_PAGES=1 next build && npx wrangler pages deploy out",
     "start": "next start",
     "lint": "eslint .",
     "clean": "next clean"

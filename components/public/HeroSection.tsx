@@ -30,7 +30,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
                 {settings.serviceArea}
               </p>
 
-              <h1 className="mt-4 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-zinc-950 leading-[1.12] text-balance">
+              <h1 className="mt-4 font-display text-3xl sm:text-5xl font-semibold tracking-[-0.015em] text-zinc-950 leading-[1.14] text-balance">
                 {settings.heroHeadline}
               </h1>
 
