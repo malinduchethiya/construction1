@@ -79,3 +79,66 @@ export interface ServiceFormInput {
   sortOrder: number;
   active: boolean;
 }
+
+export interface Testimonial {
+  id: string;
+  clientName: string;
+  clientRole: string;
+  projectRef: string;
+  quote: string;
+  published: boolean;
+  sortOrder: number;
+}
+
+export interface TestimonialFormInput {
+  clientName: string;
+  clientRole: string;
+  projectRef: string;
+  quote: string;
+  published: boolean;
+  sortOrder: number;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  published: boolean;
+  sortOrder: number;
+}
+
+export interface FaqFormInput {
+  question: string;
+  answer: string;
+  published: boolean;
+  sortOrder: number;
+}
+
+export type FinishTier = 'Standard' | 'Architectural' | 'Premium';
+export type SiteReadiness = 'Cleared Site' | 'Needs Site Prep' | 'Full Design + Permits';
+export type AreaUnit = 'sqft' | 'sqm';
+
+export interface EstimateInput {
+  projectType: ProjectCategory;
+  area: number;
+  unit: AreaUnit;
+  finishTier: FinishTier;
+  siteReadiness: SiteReadiness;
+}
+
+export interface EstimatePhase {
+  label: string;
+  sharePercent: number;
+  lowCost: number;
+  highCost: number;
+}
+
+export interface EstimateResult {
+  areaSqFt: number;
+  lowTotal: number;
+  highTotal: number;
+  minMonths: number;
+  maxMonths: number;
+  phases: EstimatePhase[];
+}
+

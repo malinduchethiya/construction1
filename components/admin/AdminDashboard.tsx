@@ -12,20 +12,24 @@ import { DEFAULT_SITE_SETTINGS } from '@/lib/defaults';
 import { auth } from '@/lib/firebase';
 import {
   seedDefaultSiteContent,
+  subscribeAdminFaqs,
   subscribeAdminProjects,
   subscribeAdminServices,
+  subscribeAdminTestimonials,
   subscribeSiteSettings,
 } from '@/lib/firestore-service';
-import type { Project, ServiceItem, SiteSettings } from '@/lib/types';
+import type { FaqItem, Project, ServiceItem, SiteSettings, Testimonial } from '@/lib/types';
 import { SiteSettingsForm } from './SiteSettingsForm';
 import { ProjectsManager } from './ProjectsManager';
 import { ServicesManager } from './ServicesManager';
+import { TestimonialsManager } from './TestimonialsManager';
+import { FaqsManager } from './FaqsManager';
 
 interface AdminDashboardProps {
   user: User;
 }
 
-type AdminTab = 'projects' | 'settings' | 'services';
+type AdminTab = 'projects' | 'settings' | 'services' | 'reviews' | 'faqs';
 
 export function AdminDashboard({ user }: AdminDashboardProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>('projects');
@@ -33,6 +37,8 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
   const [hasStoredSettings, setHasStoredSettings] = useState(false);
   const [projects, setProjects] = useState<Project[]>([]);
   const [services, setServices] = useState<ServiceItem[]>([]);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [faqs, setFaqs] = useState<FaqItem[]>([]);
   const [isSeeding, setIsSeeding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -74,10 +80,34 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
       }
     );
 
+    const unsubTestimonials = subscribeAdminTestimonials(
+      (liveTestimonials) => {
+        setTestimonials(liveTestimonials);
+      },
+      () => {
+        setErrorMsg(
+          'Firestore denied client review list access. Ensure you are signed in with the verified admin account.'
+        );
+      }
+    );
+
+    const unsubFaqs = subscribeAdminFaqs(
+      (liveFaqs) => {
+        setFaqs(liveFaqs);
+      },
+      () => {
+        setErrorMsg(
+          'Firestore denied FAQ list access. Ensure you are signed in with the verified admin account.'
+        );
+      }
+    );
+
     return () => {
       unsubSettings();
       unsubProjects();
       unsubServices();
+      unsubTestimonials();
+      unsubFaqs();
     };
   }, [user.uid]);
 
@@ -87,7 +117,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
     setNotice(null);
     try {
       await seedDefaultSiteContent();
-      setNotice('Starter site settings, gallery projects, and services saved to Firestore.');
+      setNotice('Starter site settings, projects, services, reviews, and FAQs saved to Firestore.');
     } catch {
       setErrorMsg(
         'Could not initialize Firestore content. Verify that your account email is verified and authorized.'
@@ -107,22 +137,34 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
     }
   };
 
-  const isEmptyFirestore = !hasStoredSettings && projects.length === 0 && services.length === 0;
+  const isEmptyFirestore =
+    !hasStoredSettings &&
+    projects.length === 0 &&
+    services.length === 0 &&
+    testimonials.length === 0 &&
+    faqs.length === 0;
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-950">
-      <header className="bg-white border-b border-zinc-200 sticky top-0 z-30">
+    <div className="min-h-screen bg-[#f4f2ec] text-[#111310]">
+      <header className="bg-[#111310] text-white sticky top-0 z-30">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
-          <div className="min-w-0">
-            <p className="font-display text-base font-semibold tracking-tight text-zinc-950 truncate">
-              Admin Panel
+          <div className="inline-flex items-center gap-2.5 min-w-0">
+            <span
+              aria-hidden="true"
+              className="relative inline-block w-5 h-5 rotate-45 shrink-0"
+            >
+              <span className="absolute inset-y-0 left-[6.5px] right-[6.5px] rounded-[2px] bg-[#d8ff43]" />
+              <span className="absolute inset-y-0 left-[6.5px] right-[6.5px] rounded-[2px] bg-[#d8ff43] rotate-90" />
+            </span>
+            <p className="font-display text-sm font-extrabold tracking-[-0.03em] uppercase truncate">
+              {settings.businessName} Admin
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-zinc-200 text-zinc-800 hover:bg-zinc-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/30 text-xs font-semibold text-white hover:bg-white hover:text-[#111310] transition-colors whitespace-nowrap"
             >
               <span>View Site</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -131,7 +173,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
             <button
               type="button"
               onClick={() => void signOut(auth)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-zinc-950 text-white hover:bg-zinc-800 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#d8ff43] text-[#111310] text-xs font-semibold hover:bg-[#c4ec2c] transition-colors whitespace-nowrap cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Sign Out</span>
@@ -141,12 +183,12 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
       </header>
 
       <main className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#111310]/14 pb-5">
           <div>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-zinc-950">
+            <h1 className="bc-display text-3xl text-[#111310]">
               {settings.businessName}
             </h1>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1.5 text-xs text-[#63675f]">
               Signed in as {user.email}
             </p>
           </div>
@@ -154,13 +196,15 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
           <div
             role="tablist"
             aria-label="Admin sections"
-            className="flex items-center gap-1 bg-white border border-zinc-200 p-1"
+            className="flex flex-wrap items-center gap-1.5 bg-white border border-[#111310]/14 rounded-full p-1"
           >
             {(
               [
-                ['projects', 'Gallery Projects'],
+                ['projects', 'Projects'],
                 ['settings', 'Site & Contact'],
                 ['services', 'Services'],
+                ['reviews', 'Reviews'],
+                ['faqs', 'FAQs'],
               ] as const
             ).map(([tabId, label]) => (
               <button
@@ -169,10 +213,10 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
                 role="tab"
                 aria-selected={activeTab === tabId}
                 onClick={() => setActiveTab(tabId)}
-                className={`px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === tabId
-                    ? 'bg-zinc-950 text-white'
-                    : 'text-zinc-600 hover:text-zinc-950'
+                    ? 'bg-[#111310] text-[#d8ff43]'
+                    : 'text-[#63675f] hover:text-[#111310]'
                 }`}
               >
                 {label}
@@ -203,7 +247,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
                 Initialize Firestore with starter content
               </p>
               <p className="mt-0.5 text-xs text-zinc-500">
-                Populate your database with the default contact details, 5 gallery projects, and 4 services so you can edit or delete them right away.
+                Populate your database with default contact details, gallery projects, services, client reviews, and FAQs so you can edit or delete them right away.
               </p>
             </div>
             <button
@@ -238,6 +282,8 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
           />
         )}
         {activeTab === 'services' && <ServicesManager services={services} />}
+        {activeTab === 'reviews' && <TestimonialsManager testimonials={testimonials} />}
+        {activeTab === 'faqs' && <FaqsManager faqs={faqs} />}
       </main>
     </div>
   );

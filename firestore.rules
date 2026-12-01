@@ -112,6 +112,38 @@ service cloud.firestore {
         data.updatedAt == request.time;
     }
 
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+          'clientName', 'clientRole', 'projectRef', 'quote', 'published', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientName', 'clientRole', 'projectRef', 'quote', 'published', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 80 &&
+        data.clientRole is string && data.clientRole.size() >= 1 && data.clientRole.size() <= 100 &&
+        data.projectRef is string && data.projectRef.size() >= 1 && data.projectRef.size() <= 100 &&
+        data.quote is string && data.quote.size() >= 10 && data.quote.size() <= 500 &&
+        data.published is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidFaq(data) {
+      return data.keys().hasAll([
+          'question', 'answer', 'published', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'question', 'answer', 'published', 'sortOrder', 'createdAt', 'updatedAt'
+        ]) &&
+        data.question is string && data.question.size() >= 5 && data.question.size() <= 180 &&
+        data.answer is string && data.answer.size() >= 10 && data.answer.size() <= 700 &&
+        data.published is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt == request.time;
+    }
+
     function isValidAdminUser(data) {
       return data.keys().hasAll(['email', 'role', 'createdAt']) &&
         data.keys().hasOnly(['email', 'role', 'createdAt']) &&
@@ -174,6 +206,42 @@ service cloud.firestore {
         ]) &&
         isAdmin();
       allow delete: if isSignedIn() && isValidId(serviceId) && isAdmin();
+    }
+
+    // Client testimonials (/testimonials/{testimonialId})
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isVerifiedAdminEmail();
+      allow create: if isSignedIn() && isValidId(testimonialId) &&
+        isValidTestimonial(incoming()) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(testimonialId) &&
+        isValidTestimonial(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'clientRole', 'projectRef', 'quote', 'published', 'sortOrder', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(testimonialId) && isAdmin();
+    }
+
+    // Frequently asked questions (/faqs/{faqId})
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isVerifiedAdminEmail();
+      allow create: if isSignedIn() && isValidId(faqId) &&
+        isValidFaq(incoming()) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isSignedIn() && isValidId(faqId) &&
+        isValidFaq(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'question', 'answer', 'published', 'sortOrder', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isSignedIn() && isValidId(faqId) && isAdmin();
     }
 
     // Admin allowlist (/admins/{adminId})

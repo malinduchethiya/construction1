@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { MessageCircle, Phone, X } from 'lucide-react';
+import { MessageCircle, Phone, Search, X } from 'lucide-react';
 import type { Project, SiteSettings } from '@/lib/types';
-import { buildTelUrl, buildWhatsAppUrl, filterProjectsByCategory } from '@/lib/validation';
+import { buildTelUrl, buildWhatsAppUrl, searchProjects } from '@/lib/validation';
 import { SafeImage } from '@/components/SafeImage';
 
 interface GallerySectionProps {
@@ -14,6 +14,7 @@ interface GallerySectionProps {
 
 export function GallerySection({ projects, settings, isLoading }: GallerySectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
   const categories = useMemo(() => {
@@ -23,8 +24,8 @@ export function GallerySection({ projects, settings, isLoading }: GallerySection
 
   const activeCategory = categories.includes(selectedCategory) ? selectedCategory : 'All';
   const visibleProjects = useMemo(
-    () => filterProjectsByCategory(projects, activeCategory),
-    [projects, activeCategory]
+    () => searchProjects(projects, activeCategory, searchQuery),
+    [projects, activeCategory, searchQuery]
   );
 
   useEffect(() => {
@@ -39,26 +40,35 @@ export function GallerySection({ projects, settings, isLoading }: GallerySection
   }, [activeProject]);
 
   return (
-    <section id="projects" className="border-b border-zinc-200 bg-zinc-50/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.015em] text-zinc-950">
-              Project Gallery
-            </h2>
-            <p className="mt-2 text-sm text-zinc-600 max-w-lg">
-              Completed residential, commercial, structural, and renovation works. Select any project to inspect details.
-            </p>
-          </div>
+    <section id="projects" className="py-[82px] md:py-[120px] bg-[#161915] text-white">
+      <div className="w-[min(1240px,calc(100%-32px))] md:w-[min(1240px,calc(100%-48px))] mx-auto">
+        <p className="flex items-center gap-2.5 mb-6 text-white/55 text-xs font-semibold tracking-[0.14em] uppercase">
+          <span
+            aria-hidden="true"
+            className="w-2 h-2 rounded-full bg-[#ff6c2f] shrink-0"
+          />
+          <span>Selected work</span>
+        </p>
 
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-8 mb-12">
+          <h2 className="bc-display max-w-[680px] text-[clamp(42px,5vw,72px)] text-balance">
+            Spaces with purpose.
+          </h2>
+          <p className="max-w-[360px] text-white/60 leading-[1.65] md:mb-2">
+            Explore recent projects that combine resilient performance, efficient delivery, and lasting design.
+          </p>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-9">
           {categories.length > 1 && (
             <div
               role="tablist"
-              aria-label="Filter gallery by project category"
-              className="flex flex-wrap items-center gap-1 border border-zinc-200 bg-white p-1"
+              aria-label="Filter projects by category"
+              className="flex flex-wrap gap-2"
             >
               {categories.map((category) => {
                 const isSelected = activeCategory === category;
+                const label = category === 'All' ? 'All projects' : category;
                 return (
                   <button
                     key={category}
@@ -66,75 +76,112 @@ export function GallerySection({ projects, settings, isLoading }: GallerySection
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-[17px] py-[10px] rounded-full border text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isSelected
-                        ? 'bg-zinc-950 text-white'
-                        : 'text-zinc-600 hover:text-zinc-950'
+                        ? 'border-[#d8ff43] bg-[#d8ff43] text-[#111310]'
+                        : 'border-white/20 text-white/65 hover:border-[#d8ff43] hover:bg-[#d8ff43] hover:text-[#111310]'
                     }`}
                   >
-                    {category}
+                    {label}
                   </button>
                 );
               })}
             </div>
           )}
+
+          <div className="relative w-full md:w-[270px] shrink-0">
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/45"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search projects by title, city, or year"
+              placeholder="Search city, title, year..."
+              className="w-full rounded-full border border-white/20 bg-white/[0.04] pl-10 pr-9 py-2.5 text-[13px] text-white placeholder:text-white/45 focus:border-[#d8ff43] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear project search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-white/55 hover:text-white cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
 
         {isLoading ? (
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((slot) => (
-              <div key={slot} className="space-y-3">
-                <div className="aspect-[4/3] bg-zinc-200/70 animate-pulse" />
-                <div className="h-4 w-2/3 bg-zinc-200/70 animate-pulse" />
-                <div className="h-3 w-1/2 bg-zinc-200/60 animate-pulse" />
-              </div>
-            ))}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-8 min-h-[460px] rounded-[24px] bg-white/5 animate-pulse" />
+            <div className="lg:col-span-4 min-h-[460px] rounded-[24px] bg-white/5 animate-pulse" />
           </div>
         ) : visibleProjects.length === 0 ? (
-          <div className="mt-10 border border-zinc-200 bg-white p-10 text-center">
-            <p className="text-sm text-zinc-600">No projects listed in this category yet.</p>
+          <div className="rounded-[24px] border border-white/15 p-12 text-center">
+            <p className="text-sm text-white/65">
+              {searchQuery.trim()
+                ? `No projects match "${searchQuery.trim()}".`
+                : 'No projects listed in this category yet.'}
+            </p>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-            {visibleProjects.map((project) => (
-              <article key={project.id} className="group flex flex-col">
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  aria-label={`View ${project.title}`}
-                  className="text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900 cursor-pointer"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {visibleProjects.map((project, index) => {
+              const rowPairIndex = Math.floor(index / 2);
+              const isFirstInPair = index % 2 === 0;
+              const isWide =
+                visibleProjects.length === 1
+                  ? true
+                  : rowPairIndex % 2 === 0
+                    ? isFirstInPair
+                    : !isFirstInPair;
+
+              return (
+                <article
+                  key={project.id}
+                  className={`${
+                    visibleProjects.length === 1
+                      ? 'lg:col-span-12'
+                      : isWide
+                        ? 'lg:col-span-8'
+                        : 'lg:col-span-4'
+                  } group relative min-h-[420px] md:min-h-[540px] overflow-hidden rounded-[24px] bg-[#1f231e]`}
                 >
-                  <div className="aspect-[4/3] w-full bg-zinc-100 border border-zinc-200 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(project)}
+                    aria-label={`View ${project.title}`}
+                    className="block w-full h-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8ff43] cursor-pointer"
+                  >
                     <SafeImage
                       src={project.imageUrl}
-                      alt={`${project.title} — ${project.category} construction project in ${project.location}`}
+                      alt={`${project.title} — ${project.category} construction project`}
                       fallbackTitle={project.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.045]"
                     />
-                  </div>
 
-                  <div className="mt-3.5">
-                    <h3 className="font-display text-base font-semibold text-zinc-950 group-hover:underline underline-offset-4">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-zinc-500 tabular-nums">
-                      {project.category}
-                      <span className="mx-1.5 text-zinc-300" aria-hidden="true">
-                        ·
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 top-[35%] bg-gradient-to-t from-[#080a08]/90 via-[#080a08]/40 to-transparent"
+                    />
+
+                    <div className="absolute z-10 left-5 right-5 bottom-6 md:left-[30px] md:right-[30px] md:bottom-[30px]">
+                      <span className="text-xs font-semibold uppercase tracking-wide text-[#d8ff43] tabular-nums">
+                        {project.category} · {project.year}
                       </span>
-                      {project.location}
-                      <span className="mx-1.5 text-zinc-300" aria-hidden="true">
-                        ·
-                      </span>
-                      {project.year}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600 line-clamp-2">
-                      {project.description}
-                    </p>
-                  </div>
-                </button>
-              </article>
-            ))}
+                      <h3 className="mt-2 mb-1 font-display text-[26px] md:text-[31px] font-bold tracking-[-0.04em] leading-tight text-white">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm text-white/70">{project.location}</p>
+                    </div>
+                  </button>
+                </article>
+              );
+            })}
           </div>
         )}
       </div>
@@ -144,44 +191,34 @@ export function GallerySection({ projects, settings, isLoading }: GallerySection
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-project-title"
-          className="fixed inset-0 z-50 bg-zinc-950/75 flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#080a08]/75 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setActiveProject(null)}
         >
           <div
-            className="bg-white max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-zinc-200"
+            className="relative bg-[#f4f2ec] text-[#111310] max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-[28px] p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-zinc-200">
-              <div>
-                <h3
-                  id="lightbox-project-title"
-                  className="font-display text-lg font-semibold text-zinc-950"
-                >
-                  {activeProject.title}
-                </h3>
-                <p className="text-xs text-zinc-500 mt-0.5 tabular-nums">
-                  {activeProject.category}
-                  <span className="mx-1.5 text-zinc-300" aria-hidden="true">
-                    ·
-                  </span>
-                  {activeProject.location}
-                  <span className="mx-1.5 text-zinc-300" aria-hidden="true">
-                    ·
-                  </span>
-                  {activeProject.year}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveProject(null)}
-                aria-label="Close project details"
-                className="inline-flex items-center justify-center w-9 h-9 border border-zinc-200 text-zinc-700 hover:bg-zinc-100 transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setActiveProject(null)}
+              aria-label="Close project details"
+              className="absolute top-5 right-5 grid w-10 h-10 place-items-center rounded-full border border-[#111310]/15 text-[#111310] hover:bg-[#111310] hover:text-white transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
 
-            <div className="aspect-[16/10] w-full bg-zinc-100 border-b border-zinc-200">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#63675f] tabular-nums pr-12">
+              {activeProject.category} · {activeProject.year}
+            </p>
+            <h3
+              id="lightbox-project-title"
+              className="mt-2 bc-display text-3xl sm:text-4xl text-[#111310] pr-12"
+            >
+              {activeProject.title}
+            </h3>
+            <p className="mt-1.5 text-sm text-[#63675f]">{activeProject.location}</p>
+
+            <div className="mt-5 aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#e5e2da]">
               <SafeImage
                 src={activeProject.imageUrl}
                 alt={activeProject.title}
@@ -190,32 +227,31 @@ export function GallerySection({ projects, settings, isLoading }: GallerySection
               />
             </div>
 
-            <div className="p-5 sm:p-6">
-              <p className="text-sm sm:text-base leading-relaxed text-zinc-700">
-                {activeProject.description}
-              </p>
+            <p className="mt-5 text-[15px] sm:text-base leading-relaxed text-[#33362f]">
+              {activeProject.description}
+            </p>
 
-              <div className="mt-6 pt-5 border-t border-zinc-200 flex flex-wrap items-center gap-3">
-                <a
-                  href={buildWhatsAppUrl(
-                    settings.whatsappNumber,
-                    `Hello, I saw "${activeProject.title}" on your site and would like to inquire about a similar project.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-emerald-700 text-white hover:bg-emerald-800 transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>Ask About Similar Build</span>
-                </a>
-                <a
-                  href={buildTelUrl(settings.phoneNumber)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border border-zinc-300 text-zinc-900 hover:bg-zinc-50 transition-colors tabular-nums"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  <span>Call {settings.phoneNumber}</span>
-                </a>
-              </div>
+            <div className="mt-6 pt-5 border-t border-[#111310]/14 flex flex-wrap items-center gap-3">
+              <a
+                href={buildWhatsAppUrl(
+                  settings.whatsappNumber,
+                  `Hello ${settings.businessName}, I saw "${activeProject.title}" on your website and would like to discuss a similar project.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center gap-2.5 px-5 rounded-full bg-[#d8ff43] hover:bg-[#c4ec2c] text-[#111310] text-sm font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Inquire on WhatsApp</span>
+              </a>
+
+              <a
+                href={buildTelUrl(settings.phoneNumber)}
+                className="inline-flex min-h-[48px] items-center gap-2.5 px-5 rounded-full bg-[#111310] hover:bg-[#232721] text-white text-sm font-semibold transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#d8ff43]" aria-hidden="true" />
+                <span>Call {settings.phoneNumber}</span>
+              </a>
             </div>
           </div>
         </div>

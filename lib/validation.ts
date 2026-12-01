@@ -1,10 +1,12 @@
 import {
   PROJECT_CATEGORIES,
+  type FaqFormInput,
   type Project,
   type ProjectCategory,
   type ProjectFormInput,
   type ServiceFormInput,
   type SiteSettingsFormInput,
+  type TestimonialFormInput,
 } from './types';
 
 const SAFE_LOCAL_IMAGE_RE = /^\/images\/[a-zA-Z0-9_\-.]+$/;
@@ -90,6 +92,28 @@ export function composeInquiryMessage(
 export function filterProjectsByCategory(projects: Project[], category: string): Project[] {
   if (!category || category === 'All') return projects;
   return projects.filter((project) => project.category === category);
+}
+
+export function searchProjects(
+  projects: Project[],
+  category: string,
+  queryText: string
+): Project[] {
+  const byCategory = filterProjectsByCategory(projects, category);
+  const needle = queryText.trim().toLowerCase();
+  if (!needle) return byCategory;
+  return byCategory.filter((project) => {
+    const haystack = [
+      project.title,
+      project.location,
+      project.year,
+      project.category,
+      project.description,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(needle);
+  });
 }
 
 export function sortByOrder<T extends { sortOrder: number }>(items: T[]): T[] {
@@ -261,3 +285,74 @@ export function validateService(input: ServiceFormInput): ValidationResult<Servi
     },
   };
 }
+
+export function validateTestimonial(
+  input: TestimonialFormInput
+): ValidationResult<TestimonialFormInput> {
+  const errors: Record<string, string> = {};
+
+  const nameErr = checkStringBounds(input.clientName, 1, 80, 'Client name');
+  if (nameErr) errors.clientName = nameErr;
+
+  const roleErr = checkStringBounds(input.clientRole, 1, 100, 'Client role');
+  if (roleErr) errors.clientRole = roleErr;
+
+  const projectErr = checkStringBounds(input.projectRef, 1, 100, 'Project reference');
+  if (projectErr) errors.projectRef = projectErr;
+
+  const quoteErr = checkStringBounds(input.quote, 10, 500, 'Testimonial quote');
+  if (quoteErr) errors.quote = quoteErr;
+
+  const sortOrder = Number(input.sortOrder);
+  if (!Number.isFinite(sortOrder) || sortOrder < 0 || sortOrder > 1000) {
+    errors.sortOrder = 'Display order must be a number between 0 and 1000.';
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { ok: false, errors };
+  }
+
+  return {
+    ok: true,
+    errors: {},
+    sanitized: {
+      clientName: input.clientName.trim(),
+      clientRole: input.clientRole.trim(),
+      projectRef: input.projectRef.trim(),
+      quote: input.quote.trim(),
+      published: Boolean(input.published),
+      sortOrder: Math.round(sortOrder),
+    },
+  };
+}
+
+export function validateFaq(input: FaqFormInput): ValidationResult<FaqFormInput> {
+  const errors: Record<string, string> = {};
+
+  const questionErr = checkStringBounds(input.question, 5, 180, 'Question');
+  if (questionErr) errors.question = questionErr;
+
+  const answerErr = checkStringBounds(input.answer, 10, 700, 'Answer');
+  if (answerErr) errors.answer = answerErr;
+
+  const sortOrder = Number(input.sortOrder);
+  if (!Number.isFinite(sortOrder) || sortOrder < 0 || sortOrder > 1000) {
+    errors.sortOrder = 'Display order must be a number between 0 and 1000.';
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { ok: false, errors };
+  }
+
+  return {
+    ok: true,
+    errors: {},
+    sanitized: {
+      question: input.question.trim(),
+      answer: input.answer.trim(),
+      published: Boolean(input.published),
+      sortOrder: Math.round(sortOrder),
+    },
+  };
+}
+

@@ -8,12 +8,20 @@ import {
   isSafeImageUrl,
   sanitizePhoneForTel,
   sanitizePhoneForWhatsApp,
+  searchProjects,
   sortByOrder,
+  validateFaq,
   validateProject,
   validateService,
   validateSiteSettings,
+  validateTestimonial,
 } from './validation';
-import { DEFAULT_PROJECTS, DEFAULT_SITE_SETTINGS } from './defaults';
+import {
+  DEFAULT_FAQS,
+  DEFAULT_PROJECTS,
+  DEFAULT_SITE_SETTINGS,
+  DEFAULT_TESTIMONIALS,
+} from './defaults';
 
 test('phone and WhatsApp URL builders sanitize formatting cleanly', () => {
   assert.equal(sanitizePhoneForTel('+1 (512) 555-0194'), '+15125550194');
@@ -106,10 +114,50 @@ test('validateService enforces required fields and length caps', () => {
   assert.ok(bad.errors.sortOrder);
 });
 
-test('gallery filtering, sorting, and inquiry composition behave deterministically', () => {
+test('validateTestimonial and validateFaq match Firestore blueprint constraints', () => {
+  for (const review of DEFAULT_TESTIMONIALS) {
+    assert.equal(validateTestimonial(review).ok, true);
+  }
+  const badReview = validateTestimonial({
+    clientName: '',
+    clientRole: '',
+    projectRef: '',
+    quote: 'Short',
+    published: true,
+    sortOrder: -5,
+  });
+  assert.equal(badReview.ok, false);
+  assert.ok(badReview.errors.clientName);
+  assert.ok(badReview.errors.quote);
+  assert.ok(badReview.errors.sortOrder);
+
+  for (const faq of DEFAULT_FAQS) {
+    assert.equal(validateFaq(faq).ok, true);
+  }
+  const badFaq = validateFaq({
+    question: 'Why?',
+    answer: 'Too short',
+    published: true,
+    sortOrder: 1500,
+  });
+  assert.equal(badFaq.ok, false);
+  assert.ok(badFaq.errors.question);
+  assert.ok(badFaq.errors.answer);
+  assert.ok(badFaq.errors.sortOrder);
+});
+
+test('gallery filtering, search, sorting, and inquiry composition behave deterministically', () => {
   const residential = filterProjectsByCategory(DEFAULT_PROJECTS, 'Residential');
-  assert.equal(residential.length, 2);
+  assert.equal(
+    residential.length,
+    DEFAULT_PROJECTS.filter((p) => p.category === 'Residential').length
+  );
   assert.equal(filterProjectsByCategory(DEFAULT_PROJECTS, 'All').length, DEFAULT_PROJECTS.length);
+
+  const boulderMatches = searchProjects(DEFAULT_PROJECTS, 'All', 'boulder');
+  assert.equal(boulderMatches.length, 1);
+  assert.equal(boulderMatches[0].title, 'Ridge House');
+  assert.equal(searchProjects(DEFAULT_PROJECTS, 'Commercial', 'boulder').length, 0);
 
   const sorted = sortByOrder([
     { sortOrder: 5, name: 'B' },
@@ -128,3 +176,4 @@ test('gallery filtering, sorting, and inquiry composition behave deterministical
   assert.match(msg, /Residential/);
   assert.match(msg, /2-story home estimate/);
 });
+

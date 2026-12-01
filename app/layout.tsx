@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { DM_Sans, Plus_Jakarta_Sans } from 'next/font/google';
+import { DM_Sans, Manrope } from 'next/font/google';
 import './globals.css';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-plus-jakarta',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-manrope',
 });
 
 const dmSans = DM_Sans({
@@ -15,26 +15,26 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Kestrel Construction',
+  title: 'Floormaster — Built for what’s next',
   description:
-    'Minimal construction company website with project gallery, direct WhatsApp and phone contact, and Firestore-backed admin panel.',
+    'Floormaster is a modern construction company creating resilient commercial, residential, and industrial spaces.',
   openGraph: {
-    title: 'Kestrel Construction',
+    title: 'Floormaster — Built for what’s next',
     description:
-      'Minimal construction company website with project gallery, direct WhatsApp and phone contact, and Firestore-backed admin panel.',
+      'Floormaster is a modern construction company creating resilient commercial, residential, and industrial spaces.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kestrel Construction',
+    title: 'Floormaster — Built for what’s next',
     description:
-      'Minimal construction company website with project gallery, direct WhatsApp and phone contact, and Firestore-backed admin panel.',
+      'Floormaster is a modern construction company creating resilient commercial, residential, and industrial spaces.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

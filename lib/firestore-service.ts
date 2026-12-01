@@ -15,8 +15,16 @@ import {
   type Unsubscribe,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from './firebase';
-import { DEFAULT_PROJECTS, DEFAULT_SERVICES, DEFAULT_SITE_SETTINGS } from './defaults';
+import {
+  DEFAULT_FAQS,
+  DEFAULT_PROJECTS,
+  DEFAULT_SERVICES,
+  DEFAULT_SITE_SETTINGS,
+  DEFAULT_TESTIMONIALS,
+} from './defaults';
 import type {
+  FaqFormInput,
+  FaqItem,
   Project,
   ProjectCategory,
   ProjectFormInput,
@@ -24,17 +32,23 @@ import type {
   ServiceItem,
   SiteSettings,
   SiteSettingsFormInput,
+  Testimonial,
+  TestimonialFormInput,
 } from './types';
 import {
   sortByOrder,
+  validateFaq,
   validateProject,
   validateService,
   validateSiteSettings,
+  validateTestimonial,
 } from './validation';
 
 const SITE_SETTINGS_PATH = 'siteSettings/main';
 const PROJECTS_COLLECTION = 'projects';
 const SERVICES_COLLECTION = 'services';
+const TESTIMONIALS_COLLECTION = 'testimonials';
+const FAQS_COLLECTION = 'faqs';
 
 function mapSiteSettings(data: Record<string, unknown>): SiteSettings {
   return {
@@ -78,6 +92,28 @@ function mapService(id: string, data: Record<string, unknown>): ServiceItem {
     description: String(data.description ?? ''),
     sortOrder: typeof data.sortOrder === 'number' ? data.sortOrder : 0,
     active: Boolean(data.active),
+  };
+}
+
+function mapTestimonial(id: string, data: Record<string, unknown>): Testimonial {
+  return {
+    id,
+    clientName: String(data.clientName ?? ''),
+    clientRole: String(data.clientRole ?? ''),
+    projectRef: String(data.projectRef ?? ''),
+    quote: String(data.quote ?? ''),
+    published: Boolean(data.published),
+    sortOrder: typeof data.sortOrder === 'number' ? data.sortOrder : 0,
+  };
+}
+
+function mapFaq(id: string, data: Record<string, unknown>): FaqItem {
+  return {
+    id,
+    question: String(data.question ?? ''),
+    answer: String(data.answer ?? ''),
+    published: Boolean(data.published),
+    sortOrder: typeof data.sortOrder === 'number' ? data.sortOrder : 0,
   };
 }
 
@@ -196,6 +232,96 @@ export function subscribeAdminServices(
   );
 }
 
+export function subscribePublicTestimonials(
+  onData: (testimonials: Testimonial[]) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  const q = query(collection(db, TESTIMONIALS_COLLECTION), where('published', '==', true));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => mapTestimonial(d.id, d.data()));
+      onData(sortByOrder(items));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, TESTIMONIALS_COLLECTION);
+      } catch (wrapped) {
+        if (onError && wrapped instanceof Error) {
+          onError(wrapped);
+        }
+      }
+    }
+  );
+}
+
+export function subscribeAdminTestimonials(
+  onData: (testimonials: Testimonial[]) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  return onSnapshot(
+    collection(db, TESTIMONIALS_COLLECTION),
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => mapTestimonial(d.id, d.data()));
+      onData(sortByOrder(items));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, TESTIMONIALS_COLLECTION);
+      } catch (wrapped) {
+        if (onError && wrapped instanceof Error) {
+          onError(wrapped);
+        }
+      }
+    }
+  );
+}
+
+export function subscribePublicFaqs(
+  onData: (faqs: FaqItem[]) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  const q = query(collection(db, FAQS_COLLECTION), where('published', '==', true));
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => mapFaq(d.id, d.data()));
+      onData(sortByOrder(items));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, FAQS_COLLECTION);
+      } catch (wrapped) {
+        if (onError && wrapped instanceof Error) {
+          onError(wrapped);
+        }
+      }
+    }
+  );
+}
+
+export function subscribeAdminFaqs(
+  onData: (faqs: FaqItem[]) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  return onSnapshot(
+    collection(db, FAQS_COLLECTION),
+    (snapshot) => {
+      const items = snapshot.docs.map((d) => mapFaq(d.id, d.data()));
+      onData(sortByOrder(items));
+    },
+    (error) => {
+      try {
+        handleFirestoreError(error, OperationType.LIST, FAQS_COLLECTION);
+      } catch (wrapped) {
+        if (onError && wrapped instanceof Error) {
+          onError(wrapped);
+        }
+      }
+    }
+  );
+}
+
 export async function saveSiteSettings(input: SiteSettingsFormInput): Promise<void> {
   const result = validateSiteSettings(input);
   if (!result.ok || !result.sanitized) {
@@ -300,6 +426,94 @@ export async function deleteService(id: string): Promise<void> {
   }
 }
 
+export async function createTestimonial(input: TestimonialFormInput): Promise<string> {
+  const result = validateTestimonial(input);
+  if (!result.ok || !result.sanitized) {
+    throw new Error(Object.values(result.errors)[0] ?? 'Invalid testimonial details.');
+  }
+
+  try {
+    const ref = await addDoc(collection(db, TESTIMONIALS_COLLECTION), {
+      ...result.sanitized,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    return ref.id;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, TESTIMONIALS_COLLECTION);
+  }
+}
+
+export async function updateTestimonial(id: string, input: TestimonialFormInput): Promise<void> {
+  const result = validateTestimonial(input);
+  if (!result.ok || !result.sanitized) {
+    throw new Error(Object.values(result.errors)[0] ?? 'Invalid testimonial details.');
+  }
+
+  const path = `${TESTIMONIALS_COLLECTION}/${id}`;
+  try {
+    await updateDoc(doc(db, TESTIMONIALS_COLLECTION, id), {
+      ...result.sanitized,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteTestimonial(id: string): Promise<void> {
+  const path = `${TESTIMONIALS_COLLECTION}/${id}`;
+  try {
+    await deleteDoc(doc(db, TESTIMONIALS_COLLECTION, id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export async function createFaq(input: FaqFormInput): Promise<string> {
+  const result = validateFaq(input);
+  if (!result.ok || !result.sanitized) {
+    throw new Error(Object.values(result.errors)[0] ?? 'Invalid FAQ details.');
+  }
+
+  try {
+    const ref = await addDoc(collection(db, FAQS_COLLECTION), {
+      ...result.sanitized,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+    return ref.id;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, FAQS_COLLECTION);
+  }
+}
+
+export async function updateFaq(id: string, input: FaqFormInput): Promise<void> {
+  const result = validateFaq(input);
+  if (!result.ok || !result.sanitized) {
+    throw new Error(Object.values(result.errors)[0] ?? 'Invalid FAQ details.');
+  }
+
+  const path = `${FAQS_COLLECTION}/${id}`;
+  try {
+    await updateDoc(doc(db, FAQS_COLLECTION, id), {
+      ...result.sanitized,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteFaq(id: string): Promise<void> {
+  const path = `${FAQS_COLLECTION}/${id}`;
+  try {
+    await deleteDoc(doc(db, FAQS_COLLECTION, id));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
 export async function seedDefaultSiteContent(): Promise<void> {
   try {
     const batch = writeBatch(db);
@@ -335,8 +549,33 @@ export async function seedDefaultSiteContent(): Promise<void> {
       });
     }
 
+    for (const review of DEFAULT_TESTIMONIALS) {
+      batch.set(doc(db, TESTIMONIALS_COLLECTION, review.id), {
+        clientName: review.clientName,
+        clientRole: review.clientRole,
+        projectRef: review.projectRef,
+        quote: review.quote,
+        published: review.published,
+        sortOrder: review.sortOrder,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
+    for (const faq of DEFAULT_FAQS) {
+      batch.set(doc(db, FAQS_COLLECTION, faq.id), {
+        question: faq.question,
+        answer: faq.answer,
+        published: faq.published,
+        sortOrder: faq.sortOrder,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    }
+
     await batch.commit();
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, 'batch-seed');
   }
 }
+

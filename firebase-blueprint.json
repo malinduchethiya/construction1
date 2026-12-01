@@ -232,6 +232,110 @@
         "updatedAt"
       ]
     },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial tied to a completed build, managed from /admin.",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Full name of the client."
+        },
+        "clientRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Client title, organization, or homeowner attribution."
+        },
+        "projectRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Referenced project name and year."
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500,
+          "description": "Client review statement."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether visible on the public site."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "clientName",
+        "clientRole",
+        "projectRef",
+        "quote",
+        "published",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked construction question and answer managed from /admin.",
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180,
+          "description": "Common client question."
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 700,
+          "description": "Clear, direct answer."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether visible on the public site."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "question",
+        "answer",
+        "published",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
     "AdminUser": {
       "title": "AdminUser",
       "description": "Explicit admin allowlist document keyed by Firebase Auth UID.",
@@ -270,6 +374,14 @@
     "/services/{serviceId}": {
       "schema": { "$ref": "#/entities/Service" },
       "description": "Construction services offered by the business."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Attributable client testimonials displayed publicly."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Frequently asked questions displayed publicly."
     },
     "/admins/{adminId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
