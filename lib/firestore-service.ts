@@ -51,18 +51,31 @@ const TESTIMONIALS_COLLECTION = 'testimonials';
 const FAQS_COLLECTION = 'faqs';
 
 function mapSiteSettings(data: Record<string, unknown>): SiteSettings {
+  const rawBusinessName = String(
+    data.businessName ?? DEFAULT_SITE_SETTINGS.businessName
+  ).trim();
+  const businessName =
+    rawBusinessName.toLowerCase() === 'master flooring & constructions' || !rawBusinessName
+      ? DEFAULT_SITE_SETTINGS.businessName
+      : rawBusinessName;
+
+  const normalizeBrandCopy = (value: string): string =>
+    value.replace(/Master Flooring\s*&\s*Constructions/gi, DEFAULT_SITE_SETTINGS.businessName);
+
   return {
-    businessName: String(data.businessName ?? DEFAULT_SITE_SETTINGS.businessName),
+    businessName,
     ownerName: String(data.ownerName ?? DEFAULT_SITE_SETTINGS.ownerName),
     heroHeadline: String(data.heroHeadline ?? DEFAULT_SITE_SETTINGS.heroHeadline),
     heroSubheadline: String(data.heroSubheadline ?? DEFAULT_SITE_SETTINGS.heroSubheadline),
     heroImageUrl: String(data.heroImageUrl ?? DEFAULT_SITE_SETTINGS.heroImageUrl),
     aboutHeadline: String(data.aboutHeadline ?? DEFAULT_SITE_SETTINGS.aboutHeadline),
-    aboutDescription: String(data.aboutDescription ?? DEFAULT_SITE_SETTINGS.aboutDescription),
+    aboutDescription: normalizeBrandCopy(
+      String(data.aboutDescription ?? DEFAULT_SITE_SETTINGS.aboutDescription)
+    ),
     phoneNumber: String(data.phoneNumber ?? DEFAULT_SITE_SETTINGS.phoneNumber),
     whatsappNumber: String(data.whatsappNumber ?? DEFAULT_SITE_SETTINGS.whatsappNumber),
-    whatsappDefaultMessage: String(
-      data.whatsappDefaultMessage ?? DEFAULT_SITE_SETTINGS.whatsappDefaultMessage
+    whatsappDefaultMessage: normalizeBrandCopy(
+      String(data.whatsappDefaultMessage ?? DEFAULT_SITE_SETTINGS.whatsappDefaultMessage)
     ),
     email: String(data.email ?? ''),
     address: String(data.address ?? DEFAULT_SITE_SETTINGS.address),

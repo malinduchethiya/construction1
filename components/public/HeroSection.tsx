@@ -1,145 +1,198 @@
 'use client';
 
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
 import type { SiteSettings } from '@/lib/types';
-import { buildTelUrl, buildWhatsAppUrl } from '@/lib/validation';
 import { SafeImage } from '@/components/SafeImage';
+import { RollingText } from './RollingText';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSectionProps {
   settings: SiteSettings;
   onOpenInquiry: () => void;
 }
 
-function splitHeadlineAccent(headline: string): { lead: string; accent: string } {
-  const words = headline.trim().split(/\s+/);
-  if (words.length <= 2) {
-    return { lead: '', accent: headline.trim() };
+const LEGACY_HERO_IMAGES = new Set([
+  '/images/hero-construction.jpg',
+  '/images/hero-titanium-flooring.jpg',
+]);
+
+const LEGACY_HEADLINES = new Set([
+  'floors that define your space.',
+  'floors that define your space',
+]);
+
+const LEGACY_SUBHEADLINES = new Set([
+  'from premium titanium flooring to precision concrete polishing, we create beautiful, durable flooring solutions for residential and commercial spaces.',
+]);
+
+const DEFAULT_HEADLINE = 'Exceptional Floors. Endless Possibilities.';
+const DEFAULT_DESCRIPTION =
+  'Transforming residential and commercial spaces with premium flooring solutions, precision craftsmanship and lasting finishes.';
+
+function splitHeadlineLines(headline: string): [string, string | null] {
+  const clean = headline.trim();
+  if (!clean || clean.toLowerCase() === DEFAULT_HEADLINE.toLowerCase()) {
+    return ['Exceptional Floors.', 'Endless Possibilities.'];
   }
-  return {
-    lead: words.slice(0, -2).join(' '),
-    accent: words.slice(-2).join(' '),
-  };
+  const periodIndex = clean.indexOf('. ');
+  if (periodIndex !== -1 && periodIndex < clean.length - 2) {
+    return [clean.slice(0, periodIndex + 1), clean.slice(periodIndex + 2)];
+  }
+  const words = clean.split(/\s+/);
+  if (words.length <= 2) {
+    return [clean, null];
+  }
+  const midpoint = Math.ceil(words.length / 2);
+  return [words.slice(0, midpoint).join(' '), words.slice(midpoint).join(' ')];
 }
 
-const TICKER_ITEMS = [
-  'Commercial',
-  'Residential',
-  'Industrial',
-  'Renovation',
-  'Pre-construction',
-];
-
 export function HeroSection({ settings, onOpenInquiry }: HeroSectionProps) {
-  const { lead, accent } = splitHeadlineAccent(settings.heroHeadline);
-  const whatsappHref = buildWhatsAppUrl(
-    settings.whatsappNumber,
-    settings.whatsappDefaultMessage
+  const sectionRef = useRef<HTMLElement>(null);
+  const mediaParallaxRef = useRef<HTMLDivElement>(null);
+
+  const heroImage =
+    settings.heroImageUrl && !LEGACY_HERO_IMAGES.has(settings.heroImageUrl)
+      ? settings.heroImageUrl
+      : '/images/hero-architectural-floor.jpg';
+
+  const rawHeadline = settings.heroHeadline?.trim() || '';
+  const effectiveHeadline =
+    !rawHeadline || LEGACY_HEADLINES.has(rawHeadline.toLowerCase())
+      ? DEFAULT_HEADLINE
+      : rawHeadline;
+
+  const [headlinePrimary, headlineSecondary] = splitHeadlineLines(effectiveHeadline);
+
+  const rawSubheadline = settings.heroSubheadline?.trim() || '';
+  const description =
+    !rawSubheadline || LEGACY_SUBHEADLINES.has(rawSubheadline.toLowerCase())
+      ? DEFAULT_DESCRIPTION
+      : rawSubheadline;
+
+  useGSAP(
+    () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const entrance = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+      });
+
+      entrance
+        .fromTo(
+          '.gsap-hero-image',
+          { scale: 1.07, opacity: 0.85 },
+          { scale: 1, opacity: 1, duration: 1.35 },
+          0
+        )
+        .fromTo(
+          '.gsap-hero-reveal',
+          { yPercent: 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.1 },
+          0.08
+        )
+        .fromTo(
+          '.gsap-hero-fade',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, stagger: 0.1 },
+          0.26
+        );
+
+      if (mediaParallaxRef.current) {
+        gsap.fromTo(
+          mediaParallaxRef.current,
+          { yPercent: 0, scale: 1 },
+          {
+            yPercent: 8,
+            scale: 1.05,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+    },
+    { scope: sectionRef }
   );
-  const telHref = buildTelUrl(settings.phoneNumber);
 
   return (
-    <>
-      <section
-        id="home"
-        className="relative h-[100svh] overflow-hidden bg-[#151815] text-white"
-      >
-        <div className="absolute inset-0 w-full h-full">
-          <SafeImage
-            src={settings.heroImageUrl}
-            alt={`${settings.businessName} featured construction site`}
-            fallbackTitle={settings.businessName}
-            className="w-full h-full object-cover object-center bc-hero-img"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,11,10,0.94)_0%,rgba(9,11,10,0.72)_38%,rgba(9,11,10,0.08)_76%),linear-gradient(0deg,rgba(8,10,8,0.72),transparent_40%)]"
-        />
-
-        <div className="relative z-10 w-[min(1240px,calc(100%-32px))] md:w-[min(1240px,calc(100%-48px))] mx-auto h-full grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] items-end pt-[96px] md:pt-[116px] pb-[32px] md:pb-[48px] gap-8">
-          <div className="max-w-[850px]">
-            <p className="flex items-center gap-2.5 mb-4 md:mb-5 text-white/65 text-xs font-semibold tracking-[0.14em] uppercase">
-              <span
-                aria-hidden="true"
-                className="w-2 h-2 rounded-full bg-[#ff6c2f] shrink-0"
-              />
-              <span>{settings.ownerName}</span>
-            </p>
-
-            <h1 className="bc-display max-w-[830px] mb-5 md:mb-7 text-[clamp(44px,7.2vw,108px)] text-balance">
-              {lead ? <>{lead} </> : null}
-              <span className="text-[#d8ff43]">{accent}</span>
+    <section
+      ref={sectionRef}
+      id="home"
+      aria-label="Architectural flooring showcase"
+      className="relative bg-[#20211F] text-[#F7F6F2] pt-[72px] md:pt-[76px] border-b border-white/10 overflow-hidden"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[42%_58%] lg:min-h-[calc(100svh-76px)] items-stretch">
+        {/* 42% Charcoal Content Panel */}
+        <div className="bg-[#20211F] flex flex-col justify-center px-6 sm:px-10 md:px-14 lg:px-12 xl:px-16 py-14 sm:py-16 lg:py-20 lg:border-r lg:border-white/10">
+          <div className="max-w-[32rem]">
+            <h1 className="font-display font-bold text-[clamp(2.35rem,3.9vw,4rem)] leading-[1.06] tracking-[-0.035em] text-[#F7F6F2] text-balance">
+              <span className="block overflow-hidden pb-1">
+                <span className="gsap-hero-reveal block will-change-transform">
+                  {headlinePrimary}
+                </span>
+              </span>
+              {headlineSecondary && (
+                <span className="block overflow-hidden pb-1">
+                  <span className="gsap-hero-reveal block text-[#F7F6F2] will-change-transform">
+                    {headlineSecondary}
+                  </span>
+                </span>
+              )}
             </h1>
 
-            <div className="flex flex-col md:flex-row md:items-center gap-5 md:gap-9 max-w-[740px]">
+            <p className="gsap-hero-fade font-display font-medium mt-6 max-w-[44ch] text-[15px] md:text-[17px] leading-[1.68] text-[#F7F6F2]/80 will-change-transform">
+              {description}
+            </p>
+
+            <div className="gsap-hero-fade mt-10 flex flex-wrap items-center gap-4 will-change-transform">
+              <a
+                href="#services"
+                className="group inline-flex min-h-[50px] items-center justify-center gap-3 px-6 py-3.5 bg-[#B58B5B] hover:bg-[#c39a69] text-[#20211F] font-display text-xs font-bold tracking-[0.06em] uppercase transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58B5B]"
+              >
+                <RollingText label="EXPLORE OUR SERVICES" />
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+
               <button
                 type="button"
                 onClick={onOpenInquiry}
-                className="group inline-flex min-h-[52px] md:min-h-[56px] items-center justify-center gap-[18px] px-6 rounded-full bg-[#d8ff43] hover:bg-[#c4ec2c] text-[#111310] text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex min-h-[50px] items-center justify-center px-6 py-3.5 border border-[#F7F6F2]/30 hover:border-[#B58B5B] bg-transparent hover:bg-[#F7F6F2]/5 text-[#F7F6F2] font-display text-xs font-bold tracking-[0.06em] uppercase transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58B5B]"
               >
-                <span>Plan your build</span>
-                <span className="grid w-[30px] h-[30px] place-items-center rounded-full bg-[#111310] text-white transition-transform duration-200 group-hover:-rotate-[35deg]">
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
+                <RollingText label="GET A FREE QUOTE" />
               </button>
-
-              <p className="max-w-[380px] text-[15px] md:text-[17px] leading-[1.55] text-white/70">
-                {settings.heroSubheadline}
-              </p>
-            </div>
-
-            <div className="mt-5 md:mt-6 flex flex-wrap items-center gap-5 text-sm text-white/80">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#d8ff43] transition-colors whitespace-nowrap"
-              >
-                <MessageCircle className="w-4 h-4 text-[#d8ff43]" aria-hidden="true" />
-                <span>WhatsApp direct</span>
-              </a>
-              <span className="text-white/30" aria-hidden="true">
-                ·
-              </span>
-              <a
-                href={telHref}
-                className="inline-flex items-center gap-2 hover:text-[#d8ff43] transition-colors whitespace-nowrap tabular-nums"
-              >
-                <Phone className="w-4 h-4 text-[#d8ff43]" aria-hidden="true" />
-                <span>{settings.phoneNumber}</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="hidden lg:flex h-full items-end justify-end">
-            <div className="flex w-[160px] h-[160px] flex-col items-center justify-center rounded-full border border-white/35 backdrop-blur-md text-center">
-              <strong className="font-display text-[30px] font-bold tabular-nums">26</strong>
-              <span className="max-w-[90px] text-[11px] leading-[1.4] uppercase text-white/65">
-                Years building forward
-              </span>
             </div>
           </div>
         </div>
-      </section>
 
-      <div className="overflow-hidden bg-[#d8ff43] text-[#111310]" aria-hidden="true">
-        <div className="bc-ticker-track py-5">
-          {[0, 1, 2, 3].map((repeat) => (
-            <span
-              key={repeat}
-              className="flex items-center gap-[26px] pr-[26px] font-display text-sm font-bold uppercase"
-            >
-              {TICKER_ITEMS.map((item) => (
-                <span key={`${repeat}-${item}`} className="inline-flex items-center gap-[26px]">
-                  <span>{item}</span>
-                  <span className="w-[7px] h-[7px] rounded-full bg-[#111310]" />
-                </span>
-              ))}
-            </span>
-          ))}
+        {/* 58% Immersive Flooring Photograph */}
+        <div className="relative min-h-[52svh] sm:min-h-[60svh] lg:min-h-full bg-[#20211F] overflow-hidden">
+          <div
+            ref={mediaParallaxRef}
+            className="absolute inset-0 w-full h-full will-change-transform"
+          >
+            <div className="gsap-hero-image w-full h-full will-change-transform">
+              <SafeImage
+                src={heroImage}
+                alt="Seamless honed titanium and diamond-polished architectural concrete floor in a minimalist daylight gallery"
+                fallbackTitle="Architectural Honed Concrete & Titanium Flooring"
+                className="w-full h-full object-cover object-[center_64%]"
+              />
+            </div>
+          </div>
         </div>
       </div>
-    </>
+    </section>
   );
 }

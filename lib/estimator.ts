@@ -15,6 +15,9 @@ export const MAX_AREA_SQFT = 250000;
 const BASE_RATE_PER_SQFT: Record<ProjectCategory, { low: number; high: number; monthsPer10k: number; baseMonths: number }> = {
   Residential: { low: 210, high: 295, monthsPer10k: 5.5, baseMonths: 6 },
   Commercial: { low: 245, high: 340, monthsPer10k: 4.2, baseMonths: 7 },
+  Industrial: { low: 195, high: 275, monthsPer10k: 3.5, baseMonths: 5 },
+  'Decorative Flooring': { low: 160, high: 235, monthsPer10k: 3.0, baseMonths: 2 },
+  'Concrete Polishing': { low: 135, high: 195, monthsPer10k: 2.5, baseMonths: 2 },
   Renovation: { low: 145, high: 225, monthsPer10k: 4.8, baseMonths: 3 },
   Structural: { low: 185, high: 265, monthsPer10k: 3.8, baseMonths: 4 },
   Civil: { low: 120, high: 190, monthsPer10k: 3.2, baseMonths: 4 },

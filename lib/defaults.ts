@@ -2,182 +2,191 @@ import type { FaqItem, Project, ServiceItem, SiteSettings, Testimonial } from '.
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   businessName: 'Floormaster',
-  ownerName: 'General contractors · Est. 1998',
-  heroHeadline: 'Built for what’s next.',
+  ownerName: 'Flooring & Construction Specialists · Sri Lanka',
+  heroHeadline: 'Exceptional Floors. Endless Possibilities.',
   heroSubheadline:
-    'We turn ambitious ideas into enduring spaces—with clarity, craft, and absolute accountability.',
-  heroImageUrl: '/images/hero-construction.jpg',
-  aboutHeadline: 'We don’t just construct buildings.',
-  aboutDescription: 'We build confidence into every square foot.',
+    'Transforming residential and commercial spaces with premium flooring solutions, precision craftsmanship and lasting finishes.',
+  heroImageUrl: '/images/hero-architectural-floor.jpg',
+  aboutHeadline: 'More Than Just Flooring. It’s the Foundation of Every Beautiful Space.',
+  aboutDescription:
+    'At Floormaster, we believe every space deserves a floor that combines beauty, functionality, and lasting quality. We deliver flooring and construction solutions tailored to the needs of each project.',
   phoneNumber: '+1 512 555 0187',
   whatsappNumber: '+15125550187',
   whatsappDefaultMessage:
-    'Hello Floormaster, I would like to discuss a construction project and request an estimate.',
+    'Hello Floormaster, I would like to discuss a flooring or construction project and request a free quote.',
   email: 'contact@floormaster.co',
-  address: '2201 East 5th Street, Austin, TX 78702',
+  address: 'Sri Lanka · Islandwide Residential, Commercial & Industrial Service',
   workingHours: 'Mon – Sat, 7:30 AM – 6:00 PM',
-  serviceArea: 'Commercial, residential, and industrial construction',
+  serviceArea: 'Residential · Commercial · Industrial Flooring & Construction Solutions',
 };
-
-export const DEFAULT_PROJECTS: Project[] = [
-  {
-    id: 'seed-northline-hq',
-    title: 'Northline Headquarters',
-    category: 'Commercial',
-    location: 'Austin, Texas · 164,000 sq ft',
-    year: '2024',
-    description:
-      'Contemporary board-formed concrete and matte structural steel commercial headquarters engineered for high thermal performance and open workspace spans.',
-    imageUrl: '/images/project-commercial.jpg',
-    published: true,
-    sortOrder: 1,
-  },
-  {
-    id: 'seed-ridge-house',
-    title: 'Ridge House',
-    category: 'Residential',
-    location: 'Boulder, Colorado · 8,400 sq ft',
-    year: '2023',
-    description:
-      'Custom limestone and steel residential build set along a wooded slope with cantilevered roof overhangs and precision exterior stair fabrication.',
-    imageUrl: '/images/project-residential.jpg',
-    published: true,
-    sortOrder: 2,
-  },
-  {
-    id: 'seed-midtown-frame',
-    title: 'Midtown Concrete & Steel Core',
-    category: 'Structural',
-    location: 'Austin, Texas · 92,000 sq ft',
-    year: '2025',
-    description:
-      'Reinforced concrete column grid and wide-flange steel girder frame completed ahead of schedule with full structural inspection and zero safety incidents.',
-    imageUrl: '/images/project-structural.jpg',
-    published: true,
-    sortOrder: 3,
-  },
-  {
-    id: 'seed-oak-renovation',
-    title: 'South Terrace Interior Rebuild',
-    category: 'Renovation',
-    location: 'Denver, Colorado · 5,200 sq ft',
-    year: '2025',
-    description:
-      'Full architectural renovation featuring honed concrete floors, exposed white oak structural trusses, and floor-to-ceiling thermal steel glazing.',
-    imageUrl: '/images/project-renovation.jpg',
-    published: true,
-    sortOrder: 4,
-  },
-];
 
 export const DEFAULT_SERVICES: ServiceItem[] = [
   {
-    id: 'seed-pre-construction',
-    title: 'Pre-construction',
+    id: 'service-titanium-flooring',
+    title: 'Titanium Flooring',
     description:
-      'Early planning, cost certainty, scheduling, and risk analysis before the first shovel hits the ground.',
+      'Seamless, hand-troweled architectural titanium cement finishes engineered for contemporary residences, boutique villas, and refined commercial interiors.',
     sortOrder: 1,
     active: true,
   },
   {
-    id: 'seed-general-contracting',
-    title: 'General contracting',
+    id: 'service-concrete-cut-polish',
+    title: 'Concrete Cut & Polish',
     description:
-      'Disciplined site leadership and transparent communication from mobilization through closeout.',
+      'Precision diamond-ground and mechanically densified concrete slabs delivering high-clarity sheen, dust-proof durability, and effortless maintenance.',
     sortOrder: 2,
     active: true,
   },
   {
-    id: 'seed-design-build',
-    title: 'Design + build',
+    id: 'service-epoxy-metallic',
+    title: 'Epoxy & Metallic Flooring',
     description:
-      'One accountable team uniting design intelligence and construction expertise under one contract.',
+      'High-build industrial epoxy coatings and bespoke pearlescent metallic resin floors formulated for showrooms, commercial facilities, and production plants.',
     sortOrder: 3,
     active: true,
   },
   {
-    id: 'seed-renovations',
-    title: 'Renovations',
+    id: 'service-wooden-flooring',
+    title: 'Wooden Flooring',
     description:
-      'Complex transformations managed around active operations, tight timelines, and exacting details.',
+      'Warm engineered hardwood, solid timber planks, and precision wood decking installed with moisture-barrier subfloor preparation and satin protective oils.',
     sortOrder: 4,
+    active: true,
+  },
+  {
+    id: 'service-waterproofing-sealing',
+    title: 'Waterproofing & Floor Sealing',
+    description:
+      'Structural membrane waterproofing, damp-proof subfloor treatments, and penetrating mineral sealers that protect slabs and terraces against tropical moisture.',
+    sortOrder: 5,
+    active: true,
+  },
+  {
+    id: 'service-carpeting-works',
+    title: 'Carpeting Works',
+    description:
+      'Acoustic commercial carpet tiles, hospitality corridor broadloom, and custom executive carpeting installed for hotels, boardrooms, and modern workspaces.',
+    sortOrder: 6,
+    active: true,
+  },
+  {
+    id: 'service-interior-construction',
+    title: 'Interior & Construction Works',
+    description:
+      'Complete floor screed preparation, custom floor designing, masonry, partitioning, and architectural renovation works executed under one roof.',
+    sortOrder: 7,
     active: true,
   },
 ];
 
-export const DEFAULT_TESTIMONIALS: Testimonial[] = [
+export const DEFAULT_PROJECTS: Project[] = [
   {
-    id: 'seed-review-northline',
-    clientName: 'David Reyes',
-    clientRole: 'VP of Operations, Northline Logistics',
-    projectRef: 'Northline Headquarters · 164,000 sq ft',
-    quote:
-      'Weekly cost tracking and site logs meant zero surprises at handover. Floormaster delivered our concrete and steel headquarters three weeks ahead of our lease deadline.',
+    id: 'showcase-titanium-residence',
+    title: 'Seamless Titanium Villa Living Space',
+    category: 'Residential',
+    location: 'Private Residence · Titanium Finish',
+    year: '2025',
+    description:
+      'Continuous matte-satin titanium cement floor laid across open-plan living and indoor-outdoor courtyard transitions with custom expansion detailing.',
+    imageUrl: '/images/hero-titanium-flooring.jpg',
     published: true,
     sortOrder: 1,
   },
   {
-    id: 'seed-review-ridge',
-    clientName: 'Hannah Patel',
-    clientRole: 'Homeowner',
-    projectRef: 'Ridge House · Custom Residence',
-    quote:
-      'Building on a sloped limestone lot can easily spiral over budget. Their site superintendent caught grading issues during pre-construction and kept every trade on schedule.',
+    id: 'showcase-polished-concrete-gallery',
+    title: 'Diamond-Cut & Mirror Polished Commercial Concourse',
+    category: 'Concrete Polishing',
+    location: 'Commercial Gallery · Concrete Polishing',
+    year: '2025',
+    description:
+      'Multi-stage planetary diamond grinding, lithium silicate densification, and precision control-joint sawing for a high-traffic commercial interior.',
+    imageUrl: '/images/concrete-cut-polish.jpg',
     published: true,
     sortOrder: 2,
   },
   {
-    id: 'seed-review-terrace',
-    clientName: 'Martin Kowalski',
-    clientRole: 'Principal Architect, Studio K',
-    projectRef: 'South Terrace Interior Rebuild',
-    quote:
-      'Few general contractors execute architectural concrete and exposed steel joinery to millimeter tolerances. We bring them in early whenever constructability matters.',
-    published: true,
-    sortOrder: 3,
-  },
-];
-
-export const DEFAULT_FAQS: FaqItem[] = [
-  {
-    id: 'seed-faq-permits',
-    question: 'Do you handle city permits, structural engineering, and inspections?',
-    answer:
-      'Yes. For design-build and general contracting scopes we coordinate structural engineering stamps, municipal building permits, utility releases, and every scheduled code inspection from footing pour to certificate of occupancy.',
-    published: true,
-    sortOrder: 1,
-  },
-  {
-    id: 'seed-faq-pricing',
-    question: 'How are contracts structured—fixed price or cost-plus?',
-    answer:
-      'Once architectural drawings and specifications are complete, we offer both Guaranteed Maximum Price (GMP) and fixed-price contracts. Every bid includes an open-book trade breakdown so you see material, labor, and contingency lines clearly.',
-    published: true,
-    sortOrder: 2,
-  },
-  {
-    id: 'seed-faq-payments',
-    question: 'How does the construction payment schedule work?',
-    answer:
-      'Payments are tied strictly to verified construction milestones—mobilization, foundation approval, structural dry-in, mechanical rough-in inspection, substantial completion, and final punch-list sign-off. No large upfront deposits.',
+    id: 'showcase-metallic-epoxy-showroom',
+    title: 'Bronze & Charcoal Metallic Epoxy Showroom',
+    category: 'Decorative Flooring',
+    location: 'Commercial Showroom · Metallic Epoxy',
+    year: '2024',
+    description:
+      'Self-leveling three-coat metallic epoxy system with custom warm bronze and stone pigment dispersion over a vapor-sealed concrete substrate.',
+    imageUrl: '/images/epoxy-metallic-flooring.jpg',
     published: true,
     sortOrder: 3,
   },
   {
-    id: 'seed-faq-timeline',
-    question: 'How soon can you visit our site and prepare a formal proposal?',
-    answer:
-      'We schedule on-site walkthroughs within 48 hours of your call or WhatsApp message. Following site review and drawing intake, itemized proposals are typically delivered within 7 to 10 business days.',
+    id: 'showcase-hardwood-hospitality',
+    title: 'Wide-Plank Timber Lounge & Pavilion',
+    category: 'Commercial',
+    location: 'Hospitality Suite · Wooden Flooring',
+    year: '2024',
+    description:
+      'Precision-milled engineered timber flooring with acoustic underlayment and natural matte oil protection tailored for tropical humidity stability.',
+    imageUrl: '/images/wooden-flooring.jpg',
     published: true,
     sortOrder: 4,
   },
   {
-    id: 'seed-faq-warranty',
-    question: 'What workmanship and structural warranties come with a completed build?',
-    answer:
-      'Every project includes a 2-year workmanship and MEP warranty plus a 10-year structural warranty backed by full general liability and builder’s risk insurance, along with an as-built maintenance binder at closeout.',
+    id: 'showcase-waterproofed-terrace',
+    title: 'Sealed Architectural Rooftop Deck & Terrace',
+    category: 'Industrial',
+    location: 'Exterior Deck · Waterproofing & Sealing',
+    year: '2025',
+    description:
+      'Multi-layer elastomeric waterproofing membrane and UV-stable penetrating floor sealer engineered for exposed architectural concrete slabs.',
+    imageUrl: '/images/waterproofing-sealing.jpg',
     published: true,
     sortOrder: 5,
   },
+  {
+    id: 'showcase-acoustic-carpeting',
+    title: 'Executive Boardroom & Corridor Carpeting',
+    category: 'Commercial',
+    location: 'Corporate Workspace · Carpeting Works',
+    year: '2025',
+    description:
+      'High-density textured commercial carpeting with seamless threshold transitions and subfloor leveling for quiet, refined workspace acoustics.',
+    imageUrl: '/images/carpeting-works.jpg',
+    published: true,
+    sortOrder: 6,
+  },
 ];
 
+export const DEFAULT_TESTIMONIALS: Testimonial[] = [];
+
+export const DEFAULT_FAQS: FaqItem[] = [
+  {
+    id: 'faq-titanium-vs-polish',
+    question: 'What is the difference between Titanium Flooring and Concrete Cut & Polish?',
+    answer:
+      'Titanium flooring is a specialized decorative cementitious topping troweled over a prepared screed to achieve a soft, mottled architectural finish. Concrete Cut & Polish mechanically grinds and densifies the structural concrete slab itself using diamond tooling for high load-bearing durability.',
+    published: true,
+    sortOrder: 1,
+  },
+  {
+    id: 'faq-subfloor-prep',
+    question: 'Do you inspect the site and prepare the subfloor before installation?',
+    answer:
+      'Yes. Every project begins with a thorough on-site assessment where we test moisture levels, evaluate screed soundness, and perform necessary crack repairs, leveling, or waterproofing prior to applying the final floor system.',
+    published: true,
+    sortOrder: 2,
+  },
+  {
+    id: 'faq-epoxy-applications',
+    question: 'Where are Epoxy and Metallic Epoxy floors best suited?',
+    answer:
+      'Standard high-build epoxy is ideal for industrial factories, warehouses, laboratories, and service bays requiring chemical and abrasion resistance. Metallic epoxy combines that same structural durability with a seamless, three-dimensional decorative finish suited for showrooms, retail spaces, lobbies, and modern homes.',
+    published: true,
+    sortOrder: 3,
+  },
+  {
+    id: 'faq-quote-process',
+    question: 'How can I request a site assessment and project quotation?',
+    answer:
+      'You can submit your project details through our online inquiry form, message us directly on WhatsApp, or call our team. We arrange a convenient site visit to measure the area, discuss material samples, and provide a clear quotation.',
+    published: true,
+    sortOrder: 4,
+  },
+];

@@ -145,26 +145,17 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
     faqs.length === 0;
 
   return (
-    <div className="min-h-screen bg-[#f4f2ec] text-[#111310]">
-      <header className="bg-[#111310] text-white sticky top-0 z-30">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
-          <div className="inline-flex items-center gap-2.5 min-w-0">
-            <span
-              aria-hidden="true"
-              className="relative inline-block w-5 h-5 rotate-45 shrink-0"
-            >
-              <span className="absolute inset-y-0 left-[6.5px] right-[6.5px] rounded-[2px] bg-[#d8ff43]" />
-              <span className="absolute inset-y-0 left-[6.5px] right-[6.5px] rounded-[2px] bg-[#d8ff43] rotate-90" />
-            </span>
-            <p className="font-display text-sm font-extrabold tracking-[-0.03em] uppercase truncate">
-              {settings.businessName} Admin
-            </p>
-          </div>
+    <div className="min-h-screen bg-[#f8f7f4] text-[#111310]">
+      <header className="bg-white border-b border-[#111310]/12 text-[#111310] sticky top-0 z-30">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+          <p className="font-display text-base font-bold tracking-tight text-[#111310] whitespace-nowrap shrink-0">
+            {settings.businessName} Admin
+          </p>
 
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/30 text-xs font-semibold text-white hover:bg-white hover:text-[#111310] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-[#111310]/20 text-xs font-semibold text-[#111310] hover:bg-[#f8f7f4] transition-colors whitespace-nowrap"
             >
               <span>View Site</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -173,7 +164,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
             <button
               type="button"
               onClick={() => void signOut(auth)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#d8ff43] text-[#111310] text-xs font-semibold hover:bg-[#c4ec2c] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#111310] text-white text-xs font-semibold hover:bg-[#232721] transition-colors whitespace-nowrap cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Sign Out</span>
@@ -183,12 +174,12 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
       </header>
 
       <main className="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#111310]/14 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#111310]/12 pb-5">
           <div>
-            <h1 className="bc-display text-3xl text-[#111310]">
+            <h1 className="bc-display text-2xl sm:text-3xl text-[#111310]">
               {settings.businessName}
             </h1>
-            <p className="mt-1.5 text-xs text-[#63675f]">
+            <p className="mt-1 text-xs text-[#52564e]">
               Signed in as {user.email}
             </p>
           </div>
@@ -196,7 +187,7 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
           <div
             role="tablist"
             aria-label="Admin sections"
-            className="flex flex-wrap items-center gap-1.5 bg-white border border-[#111310]/14 rounded-full p-1"
+            className="inline-flex flex-wrap items-center gap-1 bg-[#efede6] rounded-lg p-1"
           >
             {(
               [
@@ -213,10 +204,10 @@ export function AdminDashboard({ user }: AdminDashboardProps) {
                 role="tab"
                 aria-selected={activeTab === tabId}
                 onClick={() => setActiveTab(tabId)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === tabId
-                    ? 'bg-[#111310] text-[#d8ff43]'
-                    : 'text-[#63675f] hover:text-[#111310]'
+                    ? 'bg-white text-[#111310] shadow-xs'
+                    : 'text-[#52564e] hover:text-[#111310]'
                 }`}
               >
                 {label}

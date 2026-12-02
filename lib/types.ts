@@ -1,6 +1,9 @@
 export const PROJECT_CATEGORIES = [
   'Residential',
   'Commercial',
+  'Industrial',
+  'Decorative Flooring',
+  'Concrete Polishing',
   'Renovation',
   'Structural',
   'Civil',
@@ -16,10 +19,15 @@ export interface ImagePreset {
 }
 
 export const LOCAL_IMAGE_PRESETS: ImagePreset[] = [
-  { label: 'Modern Residence (Hero)', url: '/images/hero-construction.jpg' },
+  { label: 'Architectural Honed Concrete & Titanium (Hero)', url: '/images/hero-architectural-floor.jpg' },
+  { label: 'Titanium Flooring Villa', url: '/images/hero-titanium-flooring.jpg' },
+  { label: 'Concrete Cut & Polish Gallery', url: '/images/concrete-cut-polish.jpg' },
+  { label: 'Metallic Epoxy Showroom', url: '/images/epoxy-metallic-flooring.jpg' },
+  { label: 'Engineered Wooden Flooring', url: '/images/wooden-flooring.jpg' },
+  { label: 'Waterproofing & Stone Sealing', url: '/images/waterproofing-sealing.jpg' },
+  { label: 'Hospitality Carpeting Works', url: '/images/carpeting-works.jpg' },
+  { label: 'Modern Residence', url: '/images/hero-construction.jpg' },
   { label: 'Commercial Concrete & Steel', url: '/images/project-commercial.jpg' },
-  { label: 'Limestone Custom Home', url: '/images/project-residential.jpg' },
-  { label: 'Structural Steel Framing', url: '/images/project-structural.jpg' },
   { label: 'Minimal Interior Renovation', url: '/images/project-renovation.jpg' },
 ];
 

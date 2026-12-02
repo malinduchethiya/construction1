@@ -4,7 +4,7 @@ import { AdminPageClient } from '@/components/admin/AdminPageClient';
 
 export const metadata: Metadata = {
   title: 'Admin Panel · Floormaster',
-  description: 'Manage construction gallery projects, services, and WhatsApp/phone contact settings.',
+  description: 'Manage flooring showcase projects, services, and WhatsApp/phone contact settings.',
 };
 
 export default function AdminPage() {

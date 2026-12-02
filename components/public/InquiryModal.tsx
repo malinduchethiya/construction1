@@ -94,62 +94,65 @@ export function InquiryModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 grid place-items-center p-4 sm:p-6 bg-[#080a08]/70 backdrop-blur-md"
+      className="fixed inset-0 z-50 grid place-items-center p-4 sm:p-6 bg-[#111310]/60 backdrop-blur-xs"
       onClick={handleClose}
     >
       <div
-        className="relative w-[min(620px,100%)] max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#f4f2ec] text-[#111310] p-7 sm:p-12"
+        className="relative w-[min(600px,100%)] max-h-[90vh] overflow-y-auto rounded-xl border border-[#111310]/15 bg-[#f8f7f4] text-[#111310] p-6 sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={handleClose}
           aria-label="Close dialog"
-          className="absolute top-5 right-5 grid w-10 h-10 place-items-center rounded-full border border-[#111310]/15 text-[#111310] hover:bg-[#111310] hover:text-white transition-colors cursor-pointer"
+          className="absolute top-5 right-5 grid w-9 h-9 place-items-center rounded-lg border border-[#111310]/15 text-[#111310] hover:bg-[#111310] hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
 
         {submitted ? (
           <div className="py-6 text-center">
-            <div className="grid w-[72px] h-[72px] mx-auto mb-5 place-items-center rounded-full bg-[#d8ff43] text-[#111310]">
-              <Check className="w-7 h-7" aria-hidden="true" />
+            <div className="grid w-14 h-14 mx-auto mb-4 place-items-center rounded-lg bg-[#111310] text-white">
+              <Check className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h2 id="modal-title" className="bc-display text-4xl">
-              Ready to send.
+            <h2 id="modal-title" className="bc-display text-2xl sm:text-3xl">
+              Project brief ready.
             </h2>
-            <p className="mt-3 text-sm text-[#63675f] max-w-md mx-auto leading-relaxed">
-              Your project summary is prepared. Open WhatsApp now to send it straight to the site owner, or call directly.
+            <p className="mt-2.5 text-sm text-[#52564e] max-w-md mx-auto leading-relaxed">
+              Your project summary is formatted. Open WhatsApp to send it directly to our estimating desk, or call our office.
             </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <a
                 href={composedWhatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[52px] items-center gap-2.5 px-6 rounded-full bg-[#d8ff43] hover:bg-[#c4ec2c] text-[#111310] text-sm font-semibold transition-colors"
+                className="inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 rounded-lg bg-[#111310] hover:bg-[#232721] text-white text-xs font-semibold transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Send on WhatsApp</span>
               </a>
               <a
                 href={telHref}
-                className="inline-flex min-h-[52px] items-center gap-2.5 px-6 rounded-full bg-[#111310] text-white text-sm font-semibold tabular-nums"
+                className="inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 rounded-lg border border-[#111310]/20 bg-white text-[#111310] text-xs font-semibold tabular-nums"
               >
-                <Phone className="w-4 h-4 text-[#d8ff43]" aria-hidden="true" />
+                <Phone className="w-4 h-4" aria-hidden="true" />
                 <span>Call {settings.phoneNumber}</span>
               </a>
             </div>
           </div>
         ) : (
           <div>
-            <h2 id="modal-title" className="bc-display text-[34px] sm:text-[42px] mb-2 pr-8">
-              Tell us about your project.
+            <p className="text-xs font-medium text-[#52564e] mb-1">
+              Project Intake · Direct Dispatch
+            </p>
+            <h2 id="modal-title" className="bc-display text-2xl sm:text-3xl mb-2 pr-8">
+              Request a site walkthrough or estimate.
             </h2>
-            <p className="text-sm text-[#63675f] mb-5">
-              Reach us immediately via WhatsApp or phone, or prepare your brief below.
+            <p className="text-sm text-[#52564e] mb-5">
+              Connect immediately via WhatsApp or phone, or structure your project brief below.
             </p>
 
-            <div className="mb-6 flex flex-wrap gap-2.5">
+            <div className="mb-6 pb-5 border-b border-[#111310]/12 flex flex-wrap gap-2.5">
               <a
                 href={buildWhatsAppUrl(
                   settings.whatsappNumber,
@@ -157,14 +160,14 @@ export function InquiryModal({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#111310] text-white text-xs font-semibold hover:bg-[#232721] transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111310] text-white text-xs font-semibold hover:bg-[#232721] transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#d8ff43]" aria-hidden="true" />
-                <span>Quick WhatsApp</span>
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Direct WhatsApp</span>
               </a>
               <a
                 href={telHref}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#111310]/20 bg-white text-[#111310] text-xs font-semibold hover:border-[#111310] transition-colors tabular-nums"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#111310]/20 bg-white text-[#111310] text-xs font-semibold hover:border-[#111310] transition-colors tabular-nums"
               >
                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Call {settings.phoneNumber}</span>
@@ -173,7 +176,7 @@ export function InquiryModal({
 
             <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="modal-name" className="text-xs font-semibold uppercase tracking-wide">
+                <label htmlFor="modal-name" className="text-xs font-semibold text-[#111310]">
                   Name
                 </label>
                 <input
@@ -187,12 +190,12 @@ export function InquiryModal({
                     if (error) setError(null);
                   }}
                   placeholder="Your name"
-                  className="w-full rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  className="w-full rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="modal-phone" className="text-xs font-semibold uppercase tracking-wide">
+                <label htmlFor="modal-phone" className="text-xs font-semibold text-[#111310]">
                   Phone / WhatsApp
                 </label>
                 <input
@@ -202,19 +205,19 @@ export function InquiryModal({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 512 555 0199"
-                  className="w-full rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  className="w-full rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="modal-type" className="text-xs font-semibold uppercase tracking-wide">
-                  Project type
+                <label htmlFor="modal-type" className="text-xs font-semibold text-[#111310]">
+                  Project category
                 </label>
                 <select
                   id="modal-type"
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  className="w-full rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 >
                   {PROJECT_CATEGORIES.map((category) => (
                     <option key={category} value={category}>
@@ -229,14 +232,14 @@ export function InquiryModal({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="modal-budget" className="text-xs font-semibold uppercase tracking-wide">
+                <label htmlFor="modal-budget" className="text-xs font-semibold text-[#111310]">
                   Estimated budget
                 </label>
                 <select
                   id="modal-budget"
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  className="w-full rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 >
                   {BUDGET_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -247,14 +250,14 @@ export function InquiryModal({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="modal-drawings" className="text-xs font-semibold uppercase tracking-wide">
+                <label htmlFor="modal-drawings" className="text-xs font-semibold text-[#111310]">
                   Drawings & permits
                 </label>
                 <select
                   id="modal-drawings"
                   value={drawingsStatus}
                   onChange={(e) => setDrawingsStatus(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  className="w-full rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 >
                   {DRAWINGS_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -265,14 +268,14 @@ export function InquiryModal({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="modal-visit" className="text-xs font-semibold uppercase tracking-wide">
+                <label htmlFor="modal-visit" className="text-xs font-semibold text-[#111310]">
                   Preferred site-visit / call
                 </label>
                 <select
                   id="modal-visit"
                   value={visitWindow}
                   onChange={(e) => setVisitWindow(e.target.value)}
-                  className="w-full rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  className="w-full rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 >
                   {VISIT_WINDOWS.map((option) => (
                     <option key={option} value={option}>
@@ -283,7 +286,7 @@ export function InquiryModal({
               </div>
 
               <div className="sm:col-span-2 flex flex-col gap-1.5">
-                <label htmlFor="modal-details" className="text-xs font-semibold uppercase tracking-wide">
+                <label htmlFor="modal-details" className="text-xs font-semibold text-[#111310]">
                   Project details
                 </label>
                 <textarea
@@ -295,8 +298,8 @@ export function InquiryModal({
                     setDetails(e.target.value);
                     if (error) setError(null);
                   }}
-                  placeholder="Location, scope, timeline..."
-                  className="w-full min-h-[110px] resize-y rounded-[10px] border border-[#111310]/15 bg-white px-3.5 py-3 text-sm focus:border-[#111310] focus:outline-none"
+                  placeholder="Site location, approximate square footage, target schedule..."
+                  className="w-full min-h-[100px] resize-y rounded-lg border border-[#111310]/15 bg-white px-3.5 py-2.5 text-sm focus:border-[#111310] focus:outline-none"
                 />
               </div>
 
@@ -311,12 +314,10 @@ export function InquiryModal({
 
               <button
                 type="submit"
-                className="sm:col-span-2 mt-1 inline-flex min-h-[56px] items-center justify-center gap-4 px-6 rounded-full bg-[#d8ff43] hover:bg-[#c4ec2c] text-[#111310] text-sm font-semibold transition-colors cursor-pointer"
+                className="sm:col-span-2 mt-1 inline-flex min-h-[48px] items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#111310] hover:bg-[#232721] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
-                <span>Prepare WhatsApp inquiry</span>
-                <span className="grid w-[30px] h-[30px] place-items-center rounded-full bg-[#111310] text-white">
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
+                <span>Prepare WhatsApp Inquiry</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>
           </div>

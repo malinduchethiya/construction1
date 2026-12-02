@@ -29,11 +29,14 @@ import { IntroSection } from './IntroSection';
 import { ServicesSection } from './ServicesSection';
 import { GallerySection } from './GallerySection';
 import { BeforeAfterShowcase } from './BeforeAfterShowcase';
-import { EstimatorSection } from './EstimatorSection';
+import { WhyChooseUsSection } from './WhyChooseUsSection';
+import { ApplicationsSection } from './ApplicationsSection';
 import { ProcessSection } from './ProcessSection';
+import { EstimatorSection } from './EstimatorSection';
 import { TestimonialsSection } from './TestimonialsSection';
 import { FaqSection } from './FaqSection';
 import { CtaSection } from './CtaSection';
+import { ContactSection } from './ContactSection';
 import { SiteFooter } from './SiteFooter';
 import { InquiryModal } from './InquiryModal';
 import { SmoothScrollProvider } from './SmoothScrollProvider';
@@ -104,32 +107,58 @@ export function ConstructionSiteClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f2ec] text-[#111310]">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#20211F]">
       <SmoothScrollProvider />
       <SiteHeader settings={settings} onOpenInquiry={() => openInquiry()} />
       <main>
+        {/* 1. Full-Screen Cinematic Hero */}
         <HeroSection settings={settings} onOpenInquiry={() => openInquiry()} />
+
+        {/* 2. Who We Are / Introduction */}
         <IntroSection settings={settings} />
+
+        {/* 3. Complete Flooring Solutions (7 Showcase Systems) */}
         <ServicesSection
           services={services}
+          settings={settings}
           onSelectService={(title) => openInquiry(title)}
         />
+
+        {/* 4. Craftsmanship You Can See / Portfolio & Surface Comparison */}
         <GallerySection
           projects={projects}
           settings={settings}
           isLoading={!hasLoadedProjects && projects.length === 0}
+          onOpenInquiry={(topic) => openInquiry(topic)}
         />
         <BeforeAfterShowcase />
+
+        {/* 5. Why Choose Us (Dark Charcoal Section) */}
+        <WhyChooseUsSection />
+
+        {/* 6. Applications & Industries */}
+        <ApplicationsSection
+          onSelectApplication={(appTitle) => openInquiry(appTitle)}
+        />
+
+        {/* 7. How We Work (5-Step Interactive Process Timeline) */}
+        <ProcessSection />
+
+        {/* 8. Interactive Cost & Area Estimator + FAQ */}
         <EstimatorSection
           settings={settings}
           onRequestQuote={(projectType, summaryText) =>
             openInquiry(projectType, summaryText)
           }
         />
-        <ProcessSection />
         <TestimonialsSection testimonials={testimonials} />
         <FaqSection faqs={faqs} />
+
+        {/* 9. Full-Width Call To Action */}
         <CtaSection settings={settings} onOpenInquiry={() => openInquiry()} />
+
+        {/* 10. Two-Column Contact & Project Inquiry Section */}
+        <ContactSection settings={settings} services={services} />
       </main>
       <SiteFooter settings={settings} />
       <InquiryModal

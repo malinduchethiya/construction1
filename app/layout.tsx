@@ -15,20 +15,20 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Floormaster — Built for what’s next',
+  title: 'Floormaster — Flooring & Construction Specialists in Sri Lanka',
   description:
-    'Floormaster is a modern construction company creating resilient commercial, residential, and industrial spaces.',
+    'From premium titanium flooring to precision concrete cutting, polishing, epoxy systems, and wooden flooring, Floormaster delivers durable flooring and construction solutions across Sri Lanka.',
   openGraph: {
-    title: 'Floormaster — Built for what’s next',
+    title: 'Floormaster — Floors That Define Your Space',
     description:
-      'Floormaster is a modern construction company creating resilient commercial, residential, and industrial spaces.',
+      'From premium titanium flooring to precision concrete cutting, polishing, epoxy systems, and wooden flooring, Floormaster delivers durable flooring and construction solutions across Sri Lanka.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Floormaster — Built for what’s next',
+    title: 'Floormaster — Floors That Define Your Space',
     description:
-      'Floormaster is a modern construction company creating resilient commercial, residential, and industrial spaces.',
+      'From premium titanium flooring to precision concrete cutting, polishing, epoxy systems, and wooden flooring, Floormaster delivers durable flooring and construction solutions across Sri Lanka.',
   },
 };
 
